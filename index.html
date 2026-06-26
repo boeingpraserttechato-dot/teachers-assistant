@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduKit | Grade 1-6 Teacher's Multi-Tool</title>
+  <!-- Global error logger for remote diagnostics -->
+  <script>
+    window.addEventListener('error', function(e) {
+      var errBox = document.getElementById('debug-err-box');
+      if (!errBox) {
+        errBox = document.createElement('div');
+        errBox.id = 'debug-err-box';
+        errBox.style.cssText = 'position:fixed; top:20px; left:20px; right:20px; background:#fff0f0; color:#b30000; border:3px solid #ff3333; padding:20px; z-index:999999; font-family:monospace; font-size:14px; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.15); line-height:1.5;';
+        document.body.appendChild(errBox);
+      }
+      errBox.innerHTML = '<h3>⚠️ Uncaught JavaScript Error</h3>' +
+                         '<p><strong>Message:</strong> ' + e.message + '</p>' +
+                         '<p><strong>File:</strong> ' + e.filename + '</p>' +
+                         '<p><strong>Line/Col:</strong> ' + e.lineno + ':' + e.colno + '</p>' +
+                         '<p style="margin-top:10px; font-size:12px; color:#555;">Please send me these details to resolve it!</p>';
+    });
+  </script>
+  <!-- Google Fonts: Outfit for headers, Inter for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- App Shell Layout -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar no-print">
+      <div class="sidebar-header">
+        <div class="logo">
+          <!-- Custom Orange/Black Teacher Apple Logo -->
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22C16.9706 22 21 17.9706 21 13C21 8.58 17.79 4.91 13.57 4.1C13.43 3.01 12.82 2.05 11.91 1.48C11.39 1.15 10.77 1.05 10.2 1.2C9.62 1.35 9.15 1.74 8.87 2.27L8.73 2.53C8.07 3.79 8.24 5.34 9.13 6.42C5.07 7.57 2 11.26 2 15.65C2 19.16 4.84 22 8.35 22C8.75 22 9.14 21.96 9.53 21.89C10.3 21.96 11.14 22 12 22Z" fill="currentColor"/>
+            <path d="M12 2C12 2 13 4 11 6" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-text">Edu<span class="text-orange">Kit</span></span>
+        </div>
+        <p class="tagline">Teacher's Companion</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1"/>
+            <rect x="14" y="3" width="7" height="5" rx="1"/>
+            <rect x="14" y="12" width="7" height="9" rx="1"/>
+            <rect x="3" y="16" width="7" height="5" rx="1"/>
+          </svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-tab="roster">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Roster & Attendance
+        </button>
+        <button class="nav-item" data-tab="worksheet">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          Worksheet Generator
+        </button>
+        <button class="nav-item" data-tab="picker">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            <path d="M2 12h20"/>
+          </svg>
+          Picker & Group Maker
+        </button>
+        <button class="nav-item" data-tab="classroom">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Classroom Tools
+        </button>
+        <button class="nav-item" data-tab="planner">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          Lesson Activities
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="author">Offline Ready App</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="top-header no-print">
+        <div class="header-left">
+          <h1 id="dynamic-greeting">Hello, Educator!</h1>
+          <p id="current-date-display" class="date-text">Thursday, June 25, 2026</p>
+        </div>
+        <div class="header-right">
+          <!-- Quick Status Indicator -->
+          <div class="status-badge" id="quick-roster-status">
+             <span class="indicator green"></span>
+             <span id="header-student-count">0 Students Active</span>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-theme-toggle">🌙 Dark Mode</button>
+          <button class="btn btn-outline btn-sm" id="btn-language-toggle">🇹🇭 ภาษาไทย</button>
+          <button class="btn btn-black" id="edit-teacher-profile">
+            <span>Teacher Profile</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-panel">
+        
+        <!-- ==================== DASHBOARD VIEW ==================== -->
+        <section id="view-dashboard" class="tab-view active">
+          <!-- Grid Cards -->
+          <div class="dashboard-grid">
+            
+            <!-- Quick Attendance Summary -->
+            <div class="card card-summary">
+              <div class="card-body">
+                <span class="card-tag">TODAY'S STATUS</span>
+                <h3>Attendance Summary</h3>
+                <div class="attendance-stats">
+                  <div class="stat-box">
+                    <span class="stat-num" id="dash-present-pct">100%</span>
+                    <span class="stat-label">Present</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-num text-orange" id="dash-absent-count">0</span>
+                    <span class="stat-label">Absent</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-num" id="dash-tardy-count">0</span>
+                    <span class="stat-label">Tardy</span>
+                  </div>
+                </div>
+                <button class="btn btn-outline btn-full margin-top-lg" onclick="app.switchTab('roster')">Record Attendance</button>
+              </div>
+            </div>
+
+            <!-- Classroom Sound & Timer Tool Snapshot -->
+            <div class="card card-tools">
+              <div class="card-body">
+                <span class="card-tag">QUICK CLASSROOM CTRL</span>
+                <h3>Timer & Noise Light</h3>
+                <div class="quick-timer-box">
+                  <div class="timer-display-mini" id="dash-timer-readout">10:00</div>
+                  <div class="quick-timer-buttons">
+                    <button class="btn btn-orange btn-sm" id="dash-timer-start-btn">Start 10m</button>
+                    <button class="btn btn-outline btn-sm" id="dash-timer-reset-btn">Reset</button>
+                  </div>
+                </div>
+                <div class="noise-status-mini">
+                  <span>Classroom Mic Monitor:</span>
+                  <span class="noise-badge green" id="dash-noise-badge">GOOD</span>
+                </div>
+                <button class="btn btn-black btn-full margin-top-md" onclick="app.switchTab('classroom')">Launch Screen Mode</button>
+              </div>
+            </div>
+
+            <!-- Quick Worksheet Generator Entry -->
+            <div class="card">
+              <div class="card-body">
+                <span class="card-tag">WORKSHEET MAKER</span>
+                <h3>Instant Math Sheets</h3>
+                <p class="card-desc">Generate print-ready addition, subtraction, multiplication, and vocabulary practice worksheets in seconds.</p>
+                <div class="form-group">
+                  <select id="dash-math-grade-select" class="form-control select-dark">
+                    <option value="1">Grade 1 Math</option>
+                    <option value="2">Grade 2 Math</option>
+                    <option value="3" selected>Grade 3 Math</option>
+                    <option value="4">Grade 4 Math</option>
+                    <option value="5">Grade 5 Math</option>
+                    <option value="6">Grade 6 Math</option>
+                  </select>
+                </div>
+                <button class="btn btn-orange btn-full" id="dash-gen-worksheet-btn">Generate Worksheet</button>
+              </div>
+            </div>
+
+            <!-- Student Picker Widget -->
+            <div class="card">
+              <div class="card-body">
+                <span class="card-tag">RANDOM SELECTOR</span>
+                <h3>Pick a Helper</h3>
+                <p class="card-desc">Need a classroom helper or volunteer? Draw a student random selection card instantly.</p>
+                <div class="quick-picker-result" id="quick-picker-display">Ready to Select</div>
+                <button class="btn btn-black btn-full" id="quick-picker-btn">Roll Random Student</button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== ROSTER & ATTENDANCE VIEW ==================== -->
+        <section id="view-roster" class="tab-view">
+          <div class="tab-sub-navigation no-print">
+            <button class="sub-tab-btn active" data-subtab="roster-list">Manage Students</button>
+            <button class="sub-tab-btn" data-subtab="attendance-sheet">Record Attendance</button>
+          </div>
+
+          <!-- Roster Manager Section -->
+          <div id="subview-roster-list" class="subtab-content active">
+            <div class="tool-layout">
+              <div class="tool-sidebar">
+                <div class="card">
+                  <div class="card-body">
+                    <h3>Add New Student</h3>
+                    <form id="add-student-form">
+                      <div class="form-group">
+                        <label for="student-name-input">Full Name</label>
+                        <input type="text" id="student-name-input" class="form-control" placeholder="e.g. Liam Smith" required>
+                      </div>
+                      <div class="form-row">
+                        <div class="form-group">
+                          <label for="student-gender-select">Pronoun/Gender</label>
+                          <select id="student-gender-select" class="form-control">
+                            <option value="boy">Boy (he/him)</option>
+                            <option value="girl">Girl (she/her)</option>
+                            <option value="other">Other (they/them)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="student-notes-input">Description / Notes</label>
+                        <textarea id="student-notes-input" class="form-control" placeholder="e.g. Reading Group A, Allergies" rows="2"></textarea>
+                      </div>
+                      <button type="submit" class="btn btn-orange btn-full">Add to Roster</button>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="card margin-top-md">
+                  <div class="card-body">
+                    <h3>Import Class Roster</h3>
+                    <p class="card-desc">Paste list of student names (one name per line) to instantly generate your class list.</p>
+                    <textarea id="csv-import-area" class="form-control" rows="5" placeholder="Alice Johnson&#10;Bob Martinez&#10;Charlie Smith"></textarea>
+                    <button class="btn btn-black btn-full margin-top-sm" id="btn-import-roster">Batch Import Names</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tool-main-panel">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="panel-header-action">
+                      <h3>Roster Listing</h3>
+                      <button class="btn btn-outline btn-sm" id="btn-clear-roster">Delete All Students</button>
+                    </div>
+                    <div class="table-responsive">
+                      <table class="data-table" id="roster-table">
+                        <thead>
+                          <tr>
+                            <th>Student Name</th>
+                            <th>Pronoun</th>
+                            <th class="text-center">Points</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                          </tr>
+                        </thead>
+                        <tbody id="roster-table-body">
+                          <!-- Roster content populated dynamically -->
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="empty-state" id="roster-empty-state">
+                      <p>Your class roster is empty. Add students individually or use the CSV Importer on the left!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attendance Sheet Section -->
+          <div id="subview-attendance-sheet" class="subtab-content">
+            <div class="card">
+              <div class="card-body">
+                <div class="attendance-header">
+                  <div class="attendance-date-picker">
+                    <label for="attendance-date" id="lbl-attendance-date">Attendance Date:</label>
+                    <input type="date" id="attendance-date" class="form-control date-input">
+                  </div>
+                  <div class="attendance-actions">
+                    <button class="btn btn-outline btn-sm" id="btn-toggle-attendance-view">📅 Switch to History Grid</button>
+                    <button class="btn btn-outline btn-sm" id="btn-mark-all-present">Mark All Present</button>
+                    <button class="btn btn-outline btn-sm" id="btn-reset-attendance">Reset Sheet</button>
+                    <button class="btn btn-black btn-sm" id="btn-copy-attendance">📋 Copy Summary</button>
+                    <button class="btn btn-black btn-sm" id="btn-export-attendance-csv">📥 Export CSV</button>
+                  </div>
+                </div>
+
+                <!-- Search & Filters Toolbar -->
+                <div class="attendance-toolbar margin-top-md no-print" id="attendance-toolbar-panel">
+                  <div class="form-row">
+                    <div class="form-group flex-grow">
+                      <input type="text" id="attendance-search-input" class="form-control" placeholder="Search students by name...">
+                    </div>
+                    <div class="form-group" style="min-width: 200px;">
+                      <select id="attendance-filter-select" class="form-control">
+                        <option value="all">Show All Students</option>
+                        <option value="present">Present (มา)</option>
+                        <option value="tardy">Tardy (สาย)</option>
+                        <option value="leave">Excused Leave (ลา)</option>
+                        <option value="absent">Absent (ขาด)</option>
+                        <option value="unrecorded">Unrecorded (ยังไม่เช็ค)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Real-time Live Stats Tracker -->
+                <div class="attendance-stats-summary-bar margin-top-md">
+                  <div class="live-stat">
+                    <span class="live-stat-num" id="live-present-pct">100%</span>
+                    <span class="live-stat-label" id="lbl-live-pct">Present Rate</span>
+                  </div>
+                  <div class="live-stat">
+                    <span class="live-stat-num" id="live-present-count">0</span>
+                    <span class="live-stat-label" id="lbl-live-pres">Present</span>
+                  </div>
+                  <div class="live-stat">
+                    <span class="live-stat-num text-orange" id="live-tardy-count">0</span>
+                    <span class="live-stat-label" id="lbl-live-tard">Tardy</span>
+                  </div>
+                  <div class="live-stat">
+                    <span class="live-stat-num text-info" id="live-leave-count">0</span>
+                    <span class="live-stat-label" id="lbl-live-leav">Excused Leave</span>
+                  </div>
+                  <div class="live-stat">
+                    <span class="live-stat-num text-orange" id="live-absent-count">0</span>
+                    <span class="live-stat-label" id="lbl-live-abse">Absent</span>
+                  </div>
+                </div>
+
+                <!-- Grid of Student Attendance Cards -->
+                <div class="attendance-grid-container margin-top-lg" id="attendance-cards-grid">
+                  <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Attendance History Grid Panel (Chronological View) -->
+                <div id="attendance-history-panel" class="margin-top-lg" style="display:none;">
+                  <div class="table-responsive">
+                    <table class="data-table attendance-history-table">
+                      <thead id="attendance-history-thead">
+                        <!-- Populated dynamically -->
+                      </thead>
+                      <tbody id="attendance-history-tbody">
+                        <!-- Populated dynamically -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="empty-state" id="attendance-empty-state" style="display:none;">
+                  <p>Add students to your roster first to enable attendance recording.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== WORKSHEET GENERATOR VIEW ==================== -->
+        <section id="view-worksheet" class="tab-view">
+          <div class="tool-layout">
+            
+            <!-- Controls panel -->
+            <div class="tool-sidebar no-print">
+              <div class="card">
+                <div class="card-body">
+                  <h3>Worksheet Settings</h3>
+                  
+                  <div class="form-group">
+                    <label for="ws-subject-select">Subject Category</label>
+                    <select id="ws-subject-select" class="form-control">
+                      <option value="math">Mathematics Practice</option>
+                      <option value="vocab">English Vocabulary</option>
+                      <option value="thai">Thai Language (ภาษาไทย)</option>
+                      <option value="science">Science Concepts (วิทยาศาสตร์)</option>
+                      <option value="social">Social Studies (สังคมศึกษา)</option>
+                      <option value="handwriting">Handwriting Practice (คัดลายมือ)</option>
+                    </select>
+                  </div>
+
+                  <!-- Math Specific Controls -->
+                  <div id="ws-math-options">
+                    <div class="form-group">
+                      <label for="ws-math-type">Operation Type</label>
+                      <select id="ws-math-type" class="form-control">
+                        <option value="add">Addition (+)</option>
+                        <option value="sub">Subtraction (-)</option>
+                        <option value="mul">Multiplication (×)</option>
+                        <option value="div">Division (÷)</option>
+                        <option value="mixed" selected>Mixed Operations</option>
+                        <option value="compare">Greater/Less Than Comparison</option>
+                        <option value="time">Telling Time (Read Clocks)</option>
+                        <option value="wordproblem">Word Problems</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="ws-math-grade">Grade Target Difficulty</label>
+                      <select id="ws-math-grade" class="form-control">
+                        <option value="1">Grade 1 (Single digit operations, sum &lt; 20)</option>
+                        <option value="2">Grade 2 (Double digit +/- no carrying)</option>
+                        <option value="3" selected>Grade 3 (Multiplication tables, 3-digit +/-)</option>
+                        <option value="4">Grade 4 (Double digit multiplication, simple division)</option>
+                        <option value="5">Grade 5 (Fractions addition, decimals)</option>
+                        <option value="6">Grade 6 (Order of operations, pre-algebra)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Vocab Specific Controls -->
+                  <div id="ws-vocab-options" style="display:none;">
+                    <div class="form-group">
+                      <label for="ws-vocab-theme">Word List Topic</label>
+                      <select id="ws-vocab-theme" class="form-control">
+                        <option value="animals" selected>Elementary Animals & Habitats</option>
+                        <option value="science">Core Science Vocabulary</option>
+                        <option value="emotions">Feelings & Character Traits</option>
+                        <option value="spelling-3">Common Grade 3 Spelling Words</option>
+                        <option value="custom">Custom Entered Words</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group" id="ws-custom-words-group" style="display:none;">
+                      <label for="ws-custom-words">Enter Words (Comma Separated)</label>
+                      <textarea id="ws-custom-words" class="form-control" rows="3" placeholder="apple, banana, cherry, grape"></textarea>
+                    </div>
+
+                    <div class="form-group" id="ws-vocab-translation-group">
+                      <label for="ws-vocab-translation">Translation Mode</label>
+                      <select id="ws-vocab-translation" class="form-control">
+                        <option value="en-en" selected>English to English Definitions</option>
+                        <option value="en-th">English to Thai Translation</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group" id="ws-vocab-layout-group">
+                      <label for="ws-vocab-layout">Activity Format</label>
+                      <select id="ws-vocab-layout" class="form-control">
+                        <option value="match" selected>Definition Matching</option>
+                        <option value="wordsearch">Word Search Puzzle</option>
+                        <option value="sentences">Sentence Writing Prompts</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- General Subject Specific Controls (Thai, Science, Social) -->
+                  <div id="ws-general-options" style="display:none;">
+                    <div class="form-group">
+                      <label for="ws-general-topic" id="lbl-general-topic">Topic Subcategory</label>
+                      <select id="ws-general-topic" class="form-control">
+                        <!-- Populated dynamically via JS -->
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="ws-general-layout">Activity Format</label>
+                      <select id="ws-general-layout" class="form-control">
+                        <option value="match" selected>Definition Matching</option>
+                        <option value="wordsearch">Word Search Puzzle</option>
+                        <option value="sentences">Sentence Writing Prompts</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Handwriting Specific Controls -->
+                  <div id="ws-handwriting-options" style="display:none;">
+                    <div class="form-group">
+                      <label for="ws-handwriting-type">Writing Template</label>
+                      <select id="ws-handwriting-type" class="form-control">
+                        <option value="english-az" selected>English Alphabet (A-Z Tracing)</option>
+                        <option value="thai-koho">Thai Consonants (ก-ฮ Tracing)</option>
+                        <option value="custom-trace">Custom Tracing Words</option>
+                      </select>
+                    </div>
+                    <div class="form-group" id="ws-custom-trace-group" style="display:none;">
+                      <label for="ws-custom-trace">Custom Words to Trace (Comma Separated)</label>
+                      <input type="text" id="ws-custom-trace" class="form-control" placeholder="hello, school, teacher">
+                    </div>
+                  </div>
+
+                  <!-- Shared Controls -->
+                  <div class="form-group">
+                    <label for="ws-question-count">Number of Questions / Words</label>
+                    <select id="ws-question-count" class="form-control">
+                      <option value="10" selected>10 Items</option>
+                      <option value="15">15 Items</option>
+                      <option value="20">20 Items</option>
+                      <option value="30">30 Items</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ws-title-input">Worksheet Title</label>
+                    <input type="text" id="ws-title-input" class="form-control" value="Mathematics Assessment">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ws-instructions-input">Instructions / Subtitle</label>
+                    <input type="text" id="ws-instructions-input" class="form-control" value="Solve the questions below.">
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="ws-columns">Columns Layout</label>
+                      <select id="ws-columns" class="form-control">
+                        <option value="1">1 Column</option>
+                        <option value="2" selected>2 Columns</option>
+                        <option value="3">3 Columns</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="ws-font-size">Font Size</label>
+                      <select id="ws-font-size" class="form-control">
+                        <option value="normal" selected>Normal</option>
+                        <option value="large">Large</option>
+                        <option value="xlarge">Extra Large</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-checkbox">
+                    <input type="checkbox" id="ws-show-answers" class="checkbox-control">
+                    <label for="ws-show-answers">Show Answer Key on Screen</label>
+                  </div>
+
+                  <button class="btn btn-orange btn-full margin-top-md" id="btn-generate-worksheet">Refresh Sheet</button>
+                  <button class="btn btn-black btn-full margin-top-sm" id="btn-print-worksheet">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px; display:inline-block; vertical-align:middle;">
+                      <polyline points="6 9 6 2 18 2 18 9"/>
+                      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                      <rect x="6" y="14" width="12" height="8"/>
+                    </svg>Print Worksheet
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Worksheet Display -->
+            <div class="tool-main-panel">
+              <div class="worksheet-paper-container">
+                
+                <!-- Main Worksheet Print View -->
+                <div class="worksheet-sheet font-normal" id="worksheet-print-area">
+                  <div class="worksheet-header">
+                    <div class="worksheet-meta-blank">
+                      <div class="meta-line"><span>Student Name:</span> <span class="blank-line flex-grow"></span></div>
+                      <div class="meta-line"><span>Date:</span> <span class="blank-line w-100"></span> <span>Grade:</span> <span class="blank-line w-80"></span></div>
+                    </div>
+                    <div class="worksheet-branding">
+                      <h2 id="print-sheet-title" contenteditable="true">Mathematics Assessment</h2>
+                      <p id="print-sheet-sub" contenteditable="true">EduKit Worksheet Generator</p>
+                    </div>
+                  </div>
+
+                  <div id="print-sheet-instructions" class="vocab-instructions" contenteditable="true" style="margin-top: 10px; margin-bottom: 20px; font-weight: 500;">
+                    Solve the questions below.
+                  </div>
+
+                  <div class="worksheet-content" id="print-sheet-body">
+                    <!-- Dynamic Worksheet Questions populated here -->
+                  </div>
+
+                  <div class="answer-key-section" id="print-sheet-answers" style="display:none;">
+                    <hr class="print-divider">
+                    <h3 contenteditable="true">Answer Key (Teacher Reference Only)</h3>
+                    <div class="answer-key-content" id="print-sheet-answers-body">
+                      <!-- Dynamic Answers here -->
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== PICKER & GROUP MAKER VIEW ==================== -->
+        <section id="view-picker" class="tab-view">
+          <div class="tab-sub-navigation no-print">
+            <button class="sub-tab-btn active" data-subtab="student-picker">Student Picker</button>
+            <button class="sub-tab-btn" data-subtab="group-generator">Group Generator</button>
+          </div>
+
+          <!-- Student Picker Tab -->
+          <div id="subview-student-picker" class="subtab-content active">
+            <div class="tool-layout">
+              <div class="tool-sidebar">
+                <div class="card">
+                  <div class="card-body">
+                    <h3>Picker Settings</h3>
+                    <div class="form-checkbox">
+                      <input type="checkbox" id="picker-exclude-absent" class="checkbox-control" checked>
+                      <label for="picker-exclude-absent">Exclude Absent Students</label>
+                    </div>
+                    <div class="form-checkbox">
+                      <input type="checkbox" id="picker-no-repeat" class="checkbox-control" checked>
+                      <label for="picker-no-repeat">No Repeat (Cycle through all)</label>
+                    </div>
+                    <button class="btn btn-orange btn-full margin-top-md" id="picker-draw-btn">Draw Student Card</button>
+                    <button class="btn btn-outline btn-full margin-top-sm" id="picker-reset-cycle-btn">Reset Cycle List</button>
+                  </div>
+                </div>
+                
+                <!-- History list of picked students -->
+                <div class="card margin-top-md">
+                  <div class="card-body">
+                    <h3>Picked History</h3>
+                    <ul class="picked-history-list" id="picker-history-list">
+                      <!-- Populated dynamically -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Animated Picker Screen -->
+              <div class="tool-main-panel">
+                <div class="card text-center picker-stage-card">
+                  <div class="card-body flex-center-col">
+                    <span class="card-tag">THE DRAWING STAGE</span>
+                    
+                    <!-- Spinning name ring or selector card -->
+                    <div class="picker-display-canvas-container">
+                      <div class="picker-selection-card" id="student-card-container">
+                        <div class="card-inner" id="student-card-inner">
+                          <div class="card-front">
+                            <span class="card-question-mark">?</span>
+                          </div>
+                          <div class="card-back">
+                            <h2 class="picked-name" id="picked-name-display">Liam Smith</h2>
+                            <p class="picked-pronouns" id="picked-gender-display">He/Him</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="picker-stage-controls">
+                      <button class="btn btn-black btn-lg" id="picker-animate-btn">Pick a Random Student</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group Generator Tab -->
+          <div id="subview-group-generator" class="subtab-content">
+            <div class="tool-layout">
+              <div class="tool-sidebar no-print">
+                <div class="card">
+                  <div class="card-body">
+                    <h3>Group Rules</h3>
+                    <div class="form-group">
+                      <label for="group-creation-method">Grouping Logic</label>
+                      <select id="group-creation-method" class="form-control">
+                        <option value="group-count" selected>Divide into X Groups</option>
+                        <option value="group-size">Divide by Group Size (X per group)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="group-number-input" id="group-number-label">Number of Groups</label>
+                      <input type="number" id="group-number-input" class="form-control" value="4" min="2" max="15">
+                    </div>
+
+                    <div class="form-checkbox">
+                      <input type="checkbox" id="group-balance-genders" class="checkbox-control">
+                      <label for="group-balance-genders">Balance Boys/Girls Mix</label>
+                    </div>
+
+                    <div class="form-checkbox">
+                      <input type="checkbox" id="group-avoid-absent" class="checkbox-control" checked>
+                      <label for="group-avoid-absent">Avoid Absent Students</label>
+                    </div>
+
+                    <button class="btn btn-orange btn-full margin-top-md" id="btn-generate-groups">Create Groups</button>
+                    <button class="btn btn-black btn-full margin-top-sm" id="btn-print-groups">Print Group Board</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group Display Board -->
+              <div class="tool-main-panel">
+                <div class="card">
+                  <div class="card-body" id="group-board-print-area">
+                    <div class="group-board-header">
+                      <h3>Student Work Groups</h3>
+                      <p id="group-board-timestamp">Created on June 25, 2026</p>
+                    </div>
+                    <div class="group-grid" id="generated-groups-grid">
+                      <!-- Group Cards dynamically generated -->
+                    </div>
+                    <div class="empty-state" id="groups-empty-state">
+                      <p>Adjust the rules and click "Create Groups" to generate group rosters.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== CLASSROOM TOOLS VIEW ==================== -->
+        <section id="view-classroom" class="tab-view">
+          <div class="classroom-tools-split">
+            
+            <!-- Left Side: Interactive Timer -->
+            <div class="card timer-card">
+              <div class="card-body text-center flex-center-col">
+                <span class="card-tag">CLASSROOM TIMER</span>
+                <h3>Work & Activity Timer</h3>
+                
+                <!-- Beautiful Circular Countdown Timer Container -->
+                <div class="circular-timer-wrapper">
+                  <canvas id="timer-progress-canvas" width="220" height="220"></canvas>
+                  <div class="timer-countdown-digits" id="timer-countdown-readout">10:00</div>
+                </div>
+
+                <!-- Timer Controls -->
+                <div class="timer-action-buttons">
+                  <button class="btn btn-outline" id="timer-decrease-btn">-1m</button>
+                  <button class="btn btn-orange btn-lg" id="timer-toggle-btn">Start</button>
+                  <button class="btn btn-black" id="timer-reset-btn">Reset</button>
+                  <button class="btn btn-outline" id="timer-increase-btn">+1m</button>
+                </div>
+
+                <!-- Presets -->
+                <div class="timer-presets-list">
+                  <button class="btn btn-sm btn-outline-dark" data-seconds="120">2m (Clean Up)</button>
+                  <button class="btn btn-sm btn-outline-dark" data-seconds="300">5m (Warm-up)</button>
+                  <button class="btn btn-sm btn-outline-dark" data-seconds="600">10m (Group Work)</button>
+                  <button class="btn btn-sm btn-outline-dark" data-seconds="900">15m (Silent Reading)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Classroom Noise Light -->
+            <div class="card noise-traffic-card">
+              <div class="card-body text-center flex-center-col">
+                <span class="card-tag">CLASSROOM MANAGEMENT</span>
+                <h3>Voice Meter & Expectation Light</h3>
+
+                <!-- Big Traffic Light Lights -->
+                <div class="traffic-light-device">
+                  <div class="light green-light active" id="noise-light-green">
+                    <span class="light-text">Quiet Work</span>
+                  </div>
+                  <div class="light yellow-light" id="noise-light-yellow">
+                    <span class="light-text">Whisper</span>
+                  </div>
+                  <div class="light red-light" id="noise-light-red">
+                    <span class="light-text">Too Loud</span>
+                  </div>
+                </div>
+
+                <!-- Sound Wave / Mic Control Panel -->
+                <div class="mic-controls-container">
+                  <button class="btn btn-black btn-full" id="btn-request-mic">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px; display:inline-block; vertical-align:middle;">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                      <line x1="12" y1="19" x2="12" y2="23"/>
+                      <line x1="8" y1="23" x2="16" y2="23"/>
+                    </svg>Activate Microphone Monitor
+                  </button>
+                  <div class="sound-gauge-wrapper">
+                    <div class="sound-gauge-label">
+                      <span>Sound Level Monitor:</span>
+                      <span id="noise-db-text">Calibrating...</span>
+                    </div>
+                    <div class="sound-bar-container">
+                      <div class="sound-bar-fill" id="noise-gauge-bar" style="width: 10%;"></div>
+                    </div>
+                  </div>
+                  <div class="sensitivity-slider-wrapper">
+                    <label for="noise-sensitivity-slider">Noise Limit Sensitivity:</label>
+                    <input type="range" id="noise-sensitivity-slider" min="1" max="100" value="50" class="slider-control">
+                  </div>
+                  <div class="simulation-note" id="mic-status-note">
+                    * Microphone not yet connected. Currently running simulated ambient classroom buzz.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== LESSON ACTIVITIES & PLANNER VIEW ==================== -->
+        <section id="view-planner" class="tab-view">
+          <div class="tool-layout">
+            
+            <div class="tool-sidebar no-print">
+              
+              <!-- Quick Activity Database search -->
+              <div class="card">
+                <div class="card-body">
+                  <h3>Activity Bank</h3>
+                  <p class="card-desc">Need a quick activity, warm-up, or brain break? Filter our pre-designed elementary activity database.</p>
+                  
+                  <div class="form-group">
+                    <label for="act-grade-select">Grade Level</label>
+                    <select id="act-grade-select" class="form-control">
+                      <option value="all">All Grades (1-6)</option>
+                      <option value="1-2">Grades 1 - 2</option>
+                      <option value="3-4" selected>Grades 3 - 4</option>
+                      <option value="5-6">Grades 5 - 6</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="act-type-select">Activity Type</label>
+                    <select id="act-type-select" class="form-control">
+                      <option value="all">All Types</option>
+                      <option value="math">Math Game</option>
+                      <option value="ela">ELA / Language Game</option>
+                      <option value="break">Brain Break / Energy</option>
+                      <option value="science">STEM Challenge</option>
+                    </select>
+                  </div>
+
+                  <button class="btn btn-black btn-full" id="btn-search-activities">Find Activity</button>
+                </div>
+              </div>
+
+              <!-- Lesson plan metadata -->
+              <div class="card margin-top-md">
+                <div class="card-body">
+                  <h3>Lesson Outline Editor</h3>
+                  <div class="form-group">
+                    <label for="plan-subject-input">Subject Topic</label>
+                    <input type="text" id="plan-subject-input" class="form-control" value="Introduction to Fractions">
+                  </div>
+                  <div class="form-group">
+                    <label for="plan-objective-input">Objective / Goal</label>
+                    <textarea id="plan-objective-input" class="form-control" rows="2">Students will define fractions as parts of a whole and represent them visually.</textarea>
+                  </div>
+                  <button class="btn btn-orange btn-full" id="btn-insert-lesson-plan">Assemble Lesson Layout</button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right side: Planner view -->
+            <div class="tool-main-panel">
+              <div class="flex-column gap-md">
+                
+                <!-- Activity Results section -->
+                <div class="card no-print" id="activity-results-panel">
+                  <div class="card-body">
+                    <h3>Found Activity Suggestions</h3>
+                    <div class="activities-deck" id="activities-cards-deck">
+                      <!-- Dynamically loaded activities -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Print ready Lesson Plan Outline -->
+                <div class="card print-sheet-card">
+                  <div class="card-body print-planner-area" id="lesson-plan-print-area">
+                    <div class="planner-header">
+                      <div class="planner-meta">
+                        <div><strong>Class:</strong> <span id="lp-class-display">Grade 3 - Alpha</span></div>
+                        <div><strong>Teacher:</strong> <span id="lp-teacher-display">Teacher</span></div>
+                        <div><strong>Date:</strong> June 25, 2026</div>
+                      </div>
+                      <div class="planner-title">
+                        <h2>Lesson Activity Plan</h2>
+                        <h4 id="lp-subject-title">Introduction to Fractions</h4>
+                      </div>
+                    </div>
+
+                    <div class="planner-body">
+                      <div class="plan-section">
+                        <h5 class="plan-section-title">Objective</h5>
+                        <p id="lp-objective-body">Students will define fractions as parts of a whole and represent them visually.</p>
+                      </div>
+
+                      <div class="plan-section">
+                        <h5 class="plan-section-title">1. Morning Warm-Up / Hook (5 mins)</h5>
+                        <div class="plan-interactive-block" id="lp-warmup-content">
+                          <strong>Active Match Game:</strong> Write a few shapes on the board, some divided equally and some unequally. Ask students to pick which shapes can be shared fairly!
+                        </div>
+                      </div>
+
+                      <div class="plan-section">
+                        <h5 class="plan-section-title">2. Direct Instruction & Activity (20 mins)</h5>
+                        <div class="plan-interactive-block" id="lp-instruction-content">
+                          Teacher explains numerator and denominator using chocolate bar drawing templates. Then students work on the generated Math Fractions Worksheet in groups.
+                        </div>
+                      </div>
+
+                      <div class="plan-section">
+                        <h5 class="plan-section-title">3. Brain Break / Energizer (5 mins)</h5>
+                        <div class="plan-interactive-block" id="lp-break-content">
+                          <strong>Stand Up, Sit Down:</strong> Teacher says statements (e.g. "Stand up if you have blue socks, sit down if you like apples"). Keeps energy active!
+                        </div>
+                      </div>
+
+                      <div class="plan-section">
+                        <h5 class="plan-section-title">4. Assessment / Reflection (5 mins)</h5>
+                        <div class="plan-interactive-block" id="lp-assessment-content">
+                          <strong>Exit Ticket:</strong> Draw 3/4 on an index card. Explain what the top number represents.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="no-print text-center margin-top-md">
+                      <button class="btn btn-outline" id="btn-print-lesson-plan">Print Lesson Agenda</button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Main JavaScript files -->
+  <script src="js/roster.js"></script>
+  <script src="js/worksheet.js"></script>
+  <script src="js/picker.js"></script>
+  <script src="js/classroom.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

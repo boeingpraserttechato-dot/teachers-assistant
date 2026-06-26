@@ -1,0 +1,2298 @@
+/* ==========================================================================
+   EDU KITS - PREMIUM DESIGN SYSTEM (WHITE, ORANGE, BLACK THEME)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Root Variables & Reset
+   -------------------------------------------------------------------------- */
+:root {
+  --primary: #ff5a00;           /* Vivid Orange */
+  --primary-hover: #e04f00;
+  --primary-light: #fff0e6;
+  
+  --black: #111111;             /* Rich Pitch Black */
+  --black-hover: #222222;
+  --dark-gray: #444444;
+  --gray: #888888;
+  --light-gray: #f5f5f7;        /* Soft Cool Gray */
+  --white: #ffffff;
+  
+  --success: #10b981;           /* Green */
+  --warning: #f59e0b;           /* Amber */
+  --danger: #ef4444;            /* Red */
+  --info: #3b82f6;              /* Indigo/Blue for Excused Leave */
+  
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  --border-radius: 12px;
+  --border-radius-sm: 8px;
+  --border-radius-lg: 20px;
+  
+  --border: 1px solid #e2e2e7;
+  --border-thick: 2px solid #111111;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.08);
+  
+  --sidebar-width: 280px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1.5 Dark Theme Colors & Element Overrides
+   -------------------------------------------------------------------------- */
+body.dark-theme {
+  --light-gray: #121212;        /* Dark Background */
+  --white: #1e1e1e;             /* Card / Header Background */
+  --black: #f5f5f7;             /* Light Text Color */
+  --black-hover: #ffffff;
+  --dark-gray: #a1a1aa;
+  --gray: #71717a;
+  
+  --border: 1px solid #2d2d30;
+  --border-thick: 2px solid #f5f5f7;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-theme .form-control {
+  border-color: #444448;
+  background-color: #2b2b30;
+  color: #f5f5f7;
+}
+
+body.dark-theme .form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.3);
+}
+
+body.dark-theme .data-table tr:hover {
+  background-color: #26262b;
+}
+
+body.dark-theme .data-table th, 
+body.dark-theme .data-table td {
+  border-bottom-color: #2d2d30;
+}
+
+body.dark-theme .traffic-light-device {
+  background-color: #111111 !important;
+  border-color: #222222 !important;
+}
+
+body.dark-theme .ws-grid-cell {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border-color: #e2e2e7 !important;
+}
+
+body.dark-theme .ws-grid-letter-active {
+  background-color: rgba(255, 90, 0, 0.18) !important;
+  color: #ff5a00 !important;
+}
+
+/* Worksheet Sheet Preview overrides to remain light for print emulation */
+body.dark-theme .worksheet-sheet {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border-color: #111111 !important;
+}
+body.dark-theme .worksheet-sheet * {
+  color: #111111 !important;
+}
+body.dark-theme .worksheet-sheet h2, 
+body.dark-theme .worksheet-sheet h3, 
+body.dark-theme .worksheet-sheet p,
+body.dark-theme .worksheet-sheet span,
+body.dark-theme .worksheet-sheet div {
+  color: #111111 !important;
+}
+body.dark-theme .worksheet-sheet .reveal-answer {
+  color: #ff5a00 !important;
+}
+body.dark-theme .worksheet-sheet .compare-box {
+  border-color: #111111 !important;
+  background-color: #fafafa !important;
+}
+body.dark-theme .worksheet-sheet .compare-ans {
+  color: #ff5a00 !important;
+}
+body.dark-theme .worksheet-sheet .wordsearch-bank {
+  border-color: #e2e2e7 !important;
+  background-color: #f5f5f7 !important;
+}
+body.dark-theme .worksheet-sheet .wordsearch-bank-word {
+  border-color: #d5d5d8 !important;
+  background-color: #ffffff !important;
+}
+body.dark-theme .worksheet-sheet .word-problem-workspace {
+  border-color: #888888 !important;
+  background-color: #fafafa !important;
+}
+body.dark-theme .worksheet-sheet .word-problem-workspace-label {
+  color: #888888 !important;
+}
+body.dark-theme .worksheet-sheet .handwriting-line-guide {
+  background-image: linear-gradient(to bottom, transparent 0px, transparent 11px, #ff5a00 12px, transparent 13px, transparent 24px, #111111 25px, transparent 26px) !important;
+  border-bottom: 2px solid #111111 !important;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--light-gray);
+  color: var(--black);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   2. App Layout Shell
+   -------------------------------------------------------------------------- */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+}
+
+/* Sidebar Styling (Black Background with Orange Highlights) */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--black);
+  color: var(--white);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 100;
+}
+
+.sidebar-header {
+  margin-bottom: 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.text-orange {
+  color: var(--primary);
+}
+
+.tagline {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gray);
+  margin-top: 4px;
+  margin-left: 44px;
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: none;
+  border: none;
+  color: #a1a1aa;
+  padding: 12px 16px;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  transition: var(--transition);
+}
+
+.nav-item:hover {
+  color: var(--white);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nav-item.active {
+  color: var(--white);
+  background-color: var(--primary);
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  transition: var(--transition);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 24px;
+}
+
+.class-selector-wrapper {
+  margin-bottom: 16px;
+}
+
+.class-selector-wrapper label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gray);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.class-dropdown {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: #222222;
+  border: 1px solid #333333;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 13px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  outline: none;
+}
+
+.class-dropdown:focus {
+  border-color: var(--primary);
+}
+
+.author {
+  font-size: 11px;
+  color: var(--gray);
+  text-align: center;
+}
+
+/* Main Content Area */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Top Header */
+.top-header {
+  background-color: var(--white);
+  border-bottom: var(--border);
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.top-header h1 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.date-text {
+  font-size: 14px;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: var(--light-gray);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.indicator.green { background-color: var(--success); }
+.indicator.orange { background-color: var(--primary); }
+
+/* View Container Panel */
+.view-panel {
+  padding: 40px;
+  flex-grow: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Tab Switching Control */
+.tab-view {
+  display: none;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.tab-view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   3. UI Cards & Utility Components
+   -------------------------------------------------------------------------- */
+.card {
+  background-color: var(--white);
+  border: var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  overflow: hidden;
+  position: relative;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(255, 90, 0, 0.15);
+}
+
+.card-body {
+  padding: 28px;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--dark-gray);
+  margin-bottom: 20px;
+}
+
+/* Color Accent Cards */
+.card-black {
+  background-color: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.card-black h3, .card-black h4 {
+  color: var(--white);
+}
+
+/* --------------------------------------------------------------------------
+   4. Dashboard Specific Styles
+   -------------------------------------------------------------------------- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.span-two-cols {
+  grid-column: span 2;
+}
+
+@media (max-width: 992px) {
+  .span-two-cols {
+    grid-column: span 1;
+  }
+}
+
+/* Attendance Dashboard Box */
+.attendance-stats {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.stat-box {
+  flex: 1;
+  padding: 16px;
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius-sm);
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+/* Mini Timer Dashboard Box */
+.quick-timer-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--light-gray);
+  padding: 16px;
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 16px;
+}
+
+.timer-display-mini {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.quick-timer-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.noise-status-mini {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.noise-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.noise-badge.green { background-color: rgba(16, 185, 129, 0.15); color: var(--success); }
+.noise-badge.yellow { background-color: rgba(245, 158, 11, 0.15); color: var(--warning); }
+.noise-badge.red { background-color: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+/* Daily Inspiration Quote Box */
+.quote-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.quote-text {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.quote-author {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+.quick-agenda {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+}
+
+.quick-agenda h4 {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.agenda-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.agenda-items li {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agenda-time {
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Quick draw result */
+.quick-picker-result {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  padding: 20px;
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 16px;
+  border: 1px dashed var(--border);
+}
+
+.quick-picker-result.rolled {
+  background-color: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   5. Roster & Attendance Styles
+   -------------------------------------------------------------------------- */
+.tab-sub-navigation {
+  display: flex;
+  border-bottom: var(--border);
+  margin-bottom: 28px;
+  gap: 8px;
+}
+
+.sub-tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 12px 24px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sub-tab-btn:hover {
+  color: var(--black);
+}
+
+.sub-tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.subtab-content {
+  display: none;
+}
+
+.subtab-content.active {
+  display: block;
+}
+
+/* Split Column Layout for Tools */
+.tool-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .tool-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tool-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.tool-main-panel {
+  min-width: 0;
+}
+
+/* Standard Inputs & Controls */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--black);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cccccc;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-body);
+  font-size: 14px;
+  background-color: var(--white);
+  color: var(--black);
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.15);
+}
+
+.select-dark {
+  border-color: var(--black);
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.checkbox-control {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.form-checkbox label {
+  margin-bottom: 0;
+  cursor: pointer;
+  text-transform: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-orange {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.btn-orange:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-black {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.btn-black:hover {
+  background-color: var(--black-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--black);
+  color: var(--black);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+.btn-outline-dark {
+  background-color: transparent;
+  border: 1px solid #dddddd;
+  color: var(--dark-gray);
+}
+
+.btn-outline-dark:hover {
+  border-color: var(--black);
+  color: var(--black);
+  background-color: var(--light-gray);
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+.btn-lg {
+  padding: 16px 36px;
+  font-size: 16px;
+  border-radius: var(--border-radius);
+}
+
+.margin-top-sm { margin-top: 8px; }
+.margin-top-md { margin-top: 16px; }
+.margin-top-lg { margin-top: 24px; }
+.margin-bottom-sm { margin-bottom: 8px; }
+.margin-bottom-md { margin-bottom: 16px; }
+
+.flex-center-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-grow { flex-grow: 1; }
+.w-100 { width: 100px; }
+.w-80 { width: 80px; }
+.text-center { text-align: center; }
+
+/* Table Components */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.data-table th, .data-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #ebebeb;
+}
+
+.data-table th {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--gray);
+  letter-spacing: 0.5px;
+}
+
+.data-table td {
+  font-size: 14px;
+}
+
+.data-table tr:hover {
+  background-color: #fafafa;
+}
+
+.panel-header-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  color: var(--gray);
+  font-size: 14px;
+  border: 2px dashed #e2e2e7;
+  border-radius: var(--border-radius);
+  margin-top: 12px;
+}
+
+/* Radio attendance selector */
+.attendance-toggle-group {
+  display: flex;
+  background-color: var(--light-gray);
+  border-radius: 30px;
+  padding: 2px;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.attendance-toggle-label {
+  display: block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.attendance-toggle-input {
+  display: none;
+}
+
+.attendance-toggle-input:checked + .attendance-toggle-label {
+  color: var(--white);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.present-option:checked + .attendance-toggle-label { background-color: var(--success); }
+.tardy-option:checked + .attendance-toggle-label { background-color: var(--warning); }
+.absent-option:checked + .attendance-toggle-label { background-color: var(--danger); }
+
+.attendance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.attendance-date-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.attendance-date-picker label {
+  margin-bottom: 0;
+}
+
+.date-input {
+  width: auto;
+}
+
+/* --------------------------------------------------------------------------
+   6. Worksheet Print View Specifics
+   -------------------------------------------------------------------------- */
+.worksheet-paper-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.worksheet-sheet {
+  width: 8.5in;
+  min-height: 11in;
+  padding: 0.8in;
+  background-color: var(--white);
+  border: 1px solid #dddddd;
+  box-shadow: var(--shadow-hover);
+  display: flex;
+  flex-direction: column;
+}
+
+.worksheet-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--black);
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+}
+
+.worksheet-meta-blank {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meta-line {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 6px;
+}
+
+.blank-line {
+  border-bottom: 1px solid var(--black);
+  height: 16px;
+}
+
+.flex-grow { flex-grow: 1; }
+
+.worksheet-branding {
+  text-align: right;
+  width: 40%;
+}
+
+.worksheet-branding h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.worksheet-branding p {
+  font-size: 11px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+/* Grid of Math Questions */
+.worksheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 40px;
+  column-gap: 40px;
+}
+
+.worksheet-question-item {
+  display: flex;
+  align-items: flex-start;
+  font-size: 18px;
+  font-weight: 500;
+  font-family: monospace;
+}
+
+.q-num {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--gray);
+  width: 32px;
+  font-weight: 500;
+}
+
+.math-arithmetic-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 100px;
+  line-height: 1.3;
+}
+
+.op-row {
+  border-bottom: 2px solid var(--black);
+  width: 100%;
+  text-align: right;
+  padding-bottom: 4px;
+  position: relative;
+}
+
+.math-op-sign {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+}
+
+.math-blank-result {
+  height: 36px;
+  width: 100%;
+}
+
+.math-horizontal-question {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.math-box-blank {
+  width: 44px;
+  height: 36px;
+  border: 1px solid #999999;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.math-inline-blank {
+  width: 60px;
+  border-bottom: 1px solid var(--black);
+  height: 20px;
+  display: inline-block;
+}
+
+/* ELA Vocab Match Layout */
+.vocab-instructions {
+  font-size: 14px;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.vocab-layout-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.vocab-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vocab-word-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.vocab-definition-item {
+  font-size: 14px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  background-color: var(--light-gray);
+  padding: 8px 12px;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid #e0e0e0;
+}
+
+.vocab-letter-box {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.vocab-letter-indicator {
+  font-weight: 700;
+  color: var(--primary);
+  width: 24px;
+}
+
+/* Answer Key Segment */
+.print-divider {
+  border: none;
+  border-top: 1px dashed var(--gray);
+  margin: 40px 0;
+}
+
+.answer-key-section h3 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: var(--black);
+}
+
+.answer-key-content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  font-family: monospace;
+  font-size: 15px;
+}
+
+/* Screen Mode Answer Reveal */
+.reveal-answer {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   7. Picker & Group Maker Styles
+   -------------------------------------------------------------------------- */
+.picker-stage-card {
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.picker-display-canvas-container {
+  perspective: 1000px;
+  margin: 32px 0;
+  width: 280px;
+  height: 380px;
+}
+
+/* 3D Flip Card Effect */
+.picker-selection-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.picker-selection-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--border-radius-lg);
+  border: var(--border-thick);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-shadow: var(--shadow-hover);
+}
+
+/* Card Front: Orange back texture with question mark */
+.card-front {
+  background-color: var(--primary);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+.card-question-mark {
+  font-family: var(--font-heading);
+  font-size: 120px;
+  font-weight: 800;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Card Back: White details with black text & orange highlights */
+.card-back {
+  background-color: var(--white);
+  border-color: var(--black);
+  color: var(--black);
+  transform: rotateY(180deg);
+}
+
+.picked-name {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.picked-pronouns {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gray);
+  font-weight: 600;
+}
+
+.picker-stage-controls {
+  margin-top: 12px;
+}
+
+.picked-history-list {
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.picked-history-list li {
+  font-size: 13px;
+  padding: 8px 12px;
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+}
+
+.picked-history-list li .time {
+  color: var(--gray);
+  font-size: 11px;
+}
+
+/* Groups Layout Display */
+.group-board-header {
+  border-bottom: 1px solid #eaeaea;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.group-board-header h3 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+}
+
+.group-board-timestamp {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.group-card {
+  border: 2px solid var(--black);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.group-card-header {
+  background-color: var(--black);
+  color: var(--white);
+  padding: 10px 16px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.group-card-body {
+  padding: 16px;
+}
+
+.group-student-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.group-student-list li {
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.group-student-list li .pronoun {
+  font-size: 10px;
+  background-color: var(--light-gray);
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   8. Classroom Tools & Lights
+   -------------------------------------------------------------------------- */
+.classroom-tools-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .classroom-tools-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Canvas Timer styling */
+.timer-card {
+  min-height: 480px;
+}
+
+.circular-timer-wrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 32px 0;
+}
+
+.timer-countdown-digits {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-heading);
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--black);
+}
+
+.timer-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.timer-presets-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Noise traffic light */
+.noise-traffic-card {
+  min-height: 480px;
+}
+
+.traffic-light-device {
+  background-color: var(--black);
+  width: 140px;
+  padding: 24px 20px;
+  border-radius: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  margin: 24px 0;
+  border: 4px solid #222222;
+}
+
+.light {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+  box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+.light-text {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  pointer-events: none;
+}
+
+/* Traffic Light Colors & Active States */
+.green-light.active {
+  background-color: #00ff66;
+  box-shadow: 0 0 40px #00ff66, inset 0 2px 4px rgba(255,255,255,0.6);
+}
+.green-light.active .light-text { color: #003300; }
+
+.yellow-light.active {
+  background-color: #ffcc00;
+  box-shadow: 0 0 40px #ffcc00, inset 0 2px 4px rgba(255,255,255,0.6);
+}
+.yellow-light.active .light-text { color: #332200; }
+
+.red-light.active {
+  background-color: #ff3333;
+  box-shadow: 0 0 40px #ff3333, inset 0 2px 4px rgba(255,255,255,0.6);
+  animation: red-pulse 1s infinite alternate;
+}
+.red-light.active .light-text { color: #330000; }
+
+@keyframes red-pulse {
+  from { box-shadow: 0 0 20px #ff3333, inset 0 2px 4px rgba(255,255,255,0.6); }
+  to { box-shadow: 0 0 50px #ff3333, inset 0 2px 4px rgba(255,255,255,0.6); }
+}
+
+.mic-controls-container {
+  width: 100%;
+  max-width: 320px;
+}
+
+.sound-gauge-wrapper {
+  margin-top: 16px;
+  text-align: left;
+}
+
+.sound-gauge-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 6px;
+}
+
+.sound-bar-container {
+  background-color: #e5e5e7;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.sound-bar-fill {
+  height: 100%;
+  background-color: var(--primary);
+  width: 0%;
+  transition: width 0.1s ease;
+}
+
+.sensitivity-slider-wrapper {
+  margin-top: 16px;
+  text-align: left;
+}
+
+.slider-control {
+  width: 100%;
+  accent-color: var(--primary);
+  height: 6px;
+  background-color: #e5e5e7;
+  border-radius: 3px;
+  outline: none;
+  margin-top: 6px;
+}
+
+.simulation-note {
+  font-size: 10px;
+  color: var(--gray);
+  margin-top: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Lesson Activities & Planner Styles
+   -------------------------------------------------------------------------- */
+.activities-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-top: 12px;
+}
+
+.activity-suggestion-card {
+  padding: 16px;
+  border: 1px solid #e2e2e7;
+  border-radius: var(--border-radius-sm);
+  background-color: #fafafa;
+  transition: var(--transition);
+}
+
+.activity-suggestion-card:hover {
+  border-color: var(--black);
+  background-color: var(--white);
+}
+
+.activity-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.act-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.act-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.act-badge {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.act-badge.grade { background-color: var(--primary-light); color: var(--primary); }
+.act-badge.type { background-color: var(--black); color: var(--white); }
+
+.act-desc {
+  font-size: 13px;
+  color: var(--dark-gray);
+}
+
+.act-insert-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  display: inline-block;
+}
+
+.act-insert-btn:hover {
+  text-decoration: underline;
+}
+
+/* Print Planner Document Layout */
+.print-sheet-card {
+  border: 1px solid #cccccc;
+}
+
+.print-planner-area {
+  background-color: var(--white);
+  padding: 40px;
+}
+
+.planner-header {
+  display: flex;
+  flex-direction: column-reverse;
+  border-bottom: 2px solid var(--black);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.planner-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--dark-gray);
+  margin-top: 12px;
+}
+
+.planner-title h2 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.planner-title h4 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.planner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.plan-section-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--black);
+  border-bottom: 1px solid #ebebeb;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+.plan-interactive-block {
+  font-size: 14px;
+  background-color: #fafafa;
+  border-left: 3px solid var(--primary);
+  padding: 12px 16px;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   10. PRINT MEDIA STYLING (CRITICAL FOR EXPORTS)
+   -------------------------------------------------------------------------- */
+@media print {
+  /* Hide UI elements */
+  body {
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 12pt;
+  }
+  
+  .app-container {
+    display: block;
+    min-height: auto;
+  }
+  
+  .sidebar, .top-header, .no-print, .tab-sub-navigation, .tool-sidebar, .timer-presets-list, .timer-action-buttons, .picker-stage-controls, .attendance-actions, .panel-header-action {
+    display: none !important;
+  }
+  
+  .main-content {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    display: block;
+  }
+  
+  .view-panel {
+    padding: 0;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  /* Force display of printed tabs */
+  .tab-view {
+    display: none !important;
+  }
+  
+  .tab-view.active {
+    display: block !important;
+  }
+  
+  .subtab-content {
+    display: none !important;
+  }
+  
+  .subtab-content.active {
+    display: block !important;
+  }
+
+  .tool-layout {
+    display: block;
+  }
+  
+  .tool-main-panel {
+    width: 100% !important;
+    display: block !important;
+  }
+
+  /* Roster printing settings */
+  #view-roster .card {
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Worksheet print specifications */
+  .worksheet-paper-container {
+    display: block;
+    width: 100%;
+  }
+
+  .worksheet-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+    page-break-after: always;
+  }
+
+  .answer-key-section {
+    display: block !important;
+    page-break-before: always;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .print-divider {
+    display: none;
+  }
+
+  /* Planner print specifications */
+  .print-sheet-card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-planner-area {
+    padding: 0 !important;
+  }
+
+  .plan-interactive-block {
+    background-color: transparent !important;
+    border-left: 2px solid #000000 !important;
+    padding-left: 8px !important;
+  }
+  
+  /* Prevent color issues on printer */
+  * {
+    color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Student Points Tracker Styling
+   -------------------------------------------------------------------------- */
+.point-btn-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-point {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.btn-minus {
+  background-color: var(--black) !important;
+  color: var(--white) !important;
+}
+
+.btn-minus:hover {
+  background-color: var(--black-hover) !important;
+}
+
+.btn-plus {
+  background-color: var(--primary) !important;
+  color: var(--white) !important;
+}
+
+.btn-plus:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+.student-points-value {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  min-width: 28px;
+  display: inline-block;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   12. Interactive Attendance Grid & Stats
+   -------------------------------------------------------------------------- */
+.attendance-stats-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  background-color: var(--light-gray);
+  padding: 18px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.live-stat {
+  text-align: center;
+}
+
+.live-stat-num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--black);
+}
+
+.live-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gray);
+  letter-spacing: 0.5px;
+}
+
+.attendance-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.attendance-card {
+  background-color: var(--white);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: var(--transition);
+}
+
+.attendance-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* Dynamic boundary colors representing states */
+.attendance-card.present-status { border-color: var(--success); }
+.attendance-card.tardy-status { border-color: var(--warning); }
+.attendance-card.leave-status { border-color: var(--info); }
+.attendance-card.absent-status { border-color: var(--danger); }
+
+.attendance-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.attendance-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+}
+
+.attendance-avatar.girl-avatar {
+  background-color: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.attendance-student-info {
+  min-width: 0;
+  flex-grow: 1;
+}
+
+.attendance-student-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--black);
+}
+
+.attendance-student-points {
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 600;
+}
+
+.attendance-card-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.status-btn {
+  padding: 6px;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #cccccc;
+  background-color: transparent;
+  color: var(--gray);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.status-btn:hover {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.status-btn.active-p { background-color: var(--success) !important; color: var(--white) !important; border-color: var(--success) !important; }
+.status-btn.active-t { background-color: var(--warning) !important; color: var(--white) !important; border-color: var(--warning) !important; }
+.status-btn.active-l { background-color: var(--info) !important; color: var(--white) !important; border-color: var(--info) !important; }
+.status-btn.active-a { background-color: var(--danger) !important; color: var(--white) !important; border-color: var(--danger) !important; }
+
+.attendance-card-notes {
+  width: 100%;
+}
+
+.text-info {
+  color: var(--info) !important;
+}
+
+/* History Grid Styling */
+.attendance-history-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.attendance-history-table th, .attendance-history-table td {
+  padding: 10px 12px;
+  text-align: center;
+  border: 1px solid #e2e2e7;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.attendance-history-table th:first-child, .attendance-history-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  position: sticky;
+  left: 0;
+  background-color: var(--white);
+  z-index: 2;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.02);
+}
+
+.history-date-header {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.history-date-header:hover {
+  color: var(--primary-hover);
+}
+
+/* Rounded Status Indicator Dots */
+.status-dot {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+  user-select: none;
+}
+
+.status-dot-p { background-color: var(--success); }
+.status-dot-t { background-color: var(--warning); }
+.status-dot-l { background-color: var(--info); }
+.status-dot-a { background-color: var(--danger); }
+.status-dot-empty { background-color: #e5e5e7; color: var(--gray); font-weight: normal; }
+
+/* Historical summary stats badges */
+.history-summary-tag {
+  display: inline-flex;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--light-gray);
+  color: var(--black);
+}
+
+/* Tooltip container */
+.att-tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* Tooltip text */
+.att-tooltip .att-tooltiptext {
+  visibility: hidden;
+  width: 140px;
+  background-color: var(--black);
+  color: var(--white);
+  text-align: center;
+  border-radius: 6px;
+  padding: 6px;
+  position: absolute;
+  z-index: 100;
+  bottom: 125%;
+  left: 50%;
+  margin-left: -70px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  font-size: 11px;
+  font-weight: normal;
+  pointer-events: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Tooltip arrow */
+.att-tooltip .att-tooltiptext::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--black) transparent transparent transparent;
+}
+
+/* Show tooltip on hover */
+.att-tooltip:hover .att-tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+.attendance-toolbar {
+  background-color: var(--white);
+  border: var(--border);
+  padding: 16px 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.attendance-toolbar .form-group {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   13. Dynamic Worksheet Layouts & Subject Customizations
+   -------------------------------------------------------------------------- */
+
+/* Column overrides on preview paper */
+.worksheet-sheet.cols-1 .worksheet-content .worksheet-grid { grid-template-columns: 1fr !important; }
+.worksheet-sheet.cols-2 .worksheet-content .worksheet-grid { grid-template-columns: repeat(2, 1fr) !important; }
+.worksheet-sheet.cols-3 .worksheet-content .worksheet-grid { grid-template-columns: repeat(3, 1fr) !important; }
+
+/* Font size overrides on preview paper */
+.worksheet-sheet.font-normal { font-size: 14px !important; }
+.worksheet-sheet.font-large { font-size: 18px !important; }
+.worksheet-sheet.font-xlarge { font-size: 22px !important; }
+
+.worksheet-sheet.font-large .worksheet-question-item { font-size: 18px !important; }
+.worksheet-sheet.font-xlarge .worksheet-question-item { font-size: 22px !important; }
+
+.worksheet-sheet.font-large .math-arithmetic-vertical { width: 120px !important; font-size: 22px !important; }
+.worksheet-sheet.font-xlarge .math-arithmetic-vertical { width: 140px !important; font-size: 26px !important; }
+
+/* Clocks (Telling Time) layout */
+.clock-item-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.clock-svg {
+  display: block;
+  margin: 10px 0;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 1px solid #111111;
+}
+
+.clock-write-line {
+  width: 120px;
+  border-bottom: 1.5px solid var(--black);
+  height: 24px;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Word Search puzzles layout */
+.wordsearch-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.wordsearch-grid {
+  display: grid;
+  border: 2px solid var(--black);
+  background-color: var(--white);
+}
+
+.ws-grid-cell {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: 700;
+  border: 1px solid #e2e2e7;
+  user-select: none;
+  text-transform: uppercase;
+}
+
+.ws-grid-letter-active {
+  background-color: rgba(255, 90, 0, 0.18) !important;
+  color: var(--primary) !important;
+}
+
+.wordsearch-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 14px;
+  background-color: var(--light-gray);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid #e2e2e7;
+  width: 100%;
+}
+
+.wordsearch-bank-title {
+  width: 100%;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--gray);
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.wordsearch-bank-word {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #d5d5d8;
+  text-transform: uppercase;
+}
+
+/* Handwriting double-lined practice sheets (คัดลายมือ) */
+.handwriting-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.handwriting-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.handwriting-word {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--gray);
+}
+
+.handwriting-line-guide {
+  width: 100%;
+  height: 38px;
+  /* Top solid line (grey), Middle solid/dashed guidelines, Bottom base solid line */
+  background-image: linear-gradient(to bottom, transparent 0px, transparent 11px, #ff5a00 12px, transparent 13px, transparent 24px, #111111 25px, transparent 26px);
+  background-size: 100% 38px;
+  border-bottom: 2px solid #111111;
+  position: relative;
+}
+
+/* Lined writing guides for writing sentences */
+.sentences-linelist {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.sentence-prompt-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.sentence-prompt-line {
+  border-bottom: 1.5px dashed var(--gray);
+  height: 32px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* Word Problems printable framed boxes */
+.word-problem-item {
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.word-problem-text {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.word-problem-workspace {
+  border: 1.5px dashed var(--gray);
+  border-radius: var(--border-radius-sm);
+  height: 140px;
+  width: 100%;
+  position: relative;
+  background-color: #fafafa;
+}
+
+.word-problem-workspace-label {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 10px;
+  color: var(--gray);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+

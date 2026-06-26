@@ -1,0 +1,18 @@
+{
+  "name": "edukit-teacher-assistant",
+  "version": "1.0.0",
+  "description": "Premium offline-ready multi-tool application for Grade 1-6 teachers",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 3000"
+  },
+  "keywords": [
+    "education",
+    "teacher-tools",
+    "worksheet-generator",
+    "timer",
+    "class-manager"
+  ],
+  "author": "",
+  "license": "MIT"
+}

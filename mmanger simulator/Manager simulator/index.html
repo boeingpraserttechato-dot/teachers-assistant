@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Middle Manager Simulator: Corporate Chaos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside>
+      <div class="logo-container">
+        <span class="logo-icon">🏢</span>
+        <div class="logo-text">MANAGER<span>.OS</span></div>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li class="nav-item active" id="nav-desk"><button onclick="window.appEngine.switchTab('desk')">🖥️ My Desk</button></li>
+          <li class="nav-item" id="nav-team"><button onclick="window.appEngine.switchTab('team')">👥 Team Roster</button></li>
+          <li class="nav-item" id="nav-projects"><button onclick="window.appEngine.switchTab('projects')">📊 Project Board</button></li>
+          <li class="nav-item" id="nav-recruit"><button onclick="window.appEngine.switchTab('recruit')">🤝 Hiring Hub</button></li>
+          <li class="nav-item" id="nav-settings"><button onclick="window.appEngine.switchTab('settings')">⚙️ AI Settings</button></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-avatar">👔</div>
+          <div class="user-info">
+            <h4 id="user-title">Middle Manager</h4>
+            <p id="user-dept">Software Eng.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <main>
+      <!-- Top Status Info Row -->
+      <div class="status-bar">
+        <div class="stat-card glass-panel">
+          <div class="stat-label">VP Trust (Job Security)</div>
+          <div class="stat-value" id="stat-vptrust">80%</div>
+          <div class="progress-meter">
+            <div class="progress-fill primary" id="meter-vptrust" style="width: 80%"></div>
+          </div>
+        </div>
+        <div class="stat-card glass-panel">
+          <div class="stat-label">Team Morale</div>
+          <div class="stat-value" id="stat-morale">70%</div>
+          <div class="progress-meter">
+            <div class="progress-fill success" id="meter-morale" style="width: 70%"></div>
+          </div>
+        </div>
+        <div class="stat-card glass-panel">
+          <div class="stat-label">Remaining Budget</div>
+          <div class="stat-value" id="stat-budget">$15,000</div>
+          <div class="stat-indicator text-success" id="indicator-budget">Weekly: -$2,200</div>
+        </div>
+        <div class="stat-card glass-panel">
+          <div class="stat-label">Legal Risk</div>
+          <div class="stat-value text-warning" id="stat-legal">10%</div>
+          <div class="progress-meter">
+            <div class="progress-fill danger" id="meter-legal" style="width: 10%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW SECTION: Desk (Inbox & Calendar) -->
+      <section id="view-desk" class="view-section active">
+        <div class="section-header">
+          <div>
+            <h1 id="calendar-day">Monday</h1>
+            <p>Welcome back. Keep your head down and synergize.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.appEngine.nextDay()">End Day (Next Turn)</button>
+        </div>
+
+        <div class="desk-grid">
+          <div>
+            <div class="widget-panel glass-panel">
+              <div class="widget-title">📬 Email Inbox</div>
+              <div class="inbox-list" id="email-inbox-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+            
+            <div class="widget-panel glass-panel">
+              <div class="widget-title">📅 Calendar Events & Meetings</div>
+              <div id="calendar-events-container">
+                <p>No critical meetings scheduled for today.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="widget-panel glass-panel">
+              <div class="widget-title">💬 Corporate Chatter</div>
+              <div class="social-feed" id="chatter-feed">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW SECTION: Team Roster -->
+      <section id="view-team" class="view-section">
+        <div class="section-header">
+          <div>
+            <h1>Team Roster</h1>
+            <p>Spend energy points to train, discipline, counsel, or promote your direct reports.</p>
+          </div>
+          <div class="stat-value" style="font-size: 16px; margin: 0;">
+            Energy Points: <span id="energy-counter" class="text-success">3 / 3</span>
+          </div>
+        </div>
+
+        <div class="team-grid" id="team-grid-container">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- VIEW SECTION: Projects Board -->
+      <section id="view-projects" class="view-section">
+        <div class="section-header">
+          <div>
+            <h1>Project Deliverables</h1>
+            <p>Assign team members to complete high-priority deliverables. Higher competence speeds up completion.</p>
+          </div>
+        </div>
+
+        <div class="projects-container" id="projects-board-container">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- VIEW SECTION: Hiring Hub -->
+      <section id="view-recruit" class="view-section">
+        <div class="section-header">
+          <div>
+            <h1>Recruitment Board</h1>
+            <p>Fill vacancies. Keep an eye on salary overhead and base competence rating.</p>
+          </div>
+        </div>
+
+        <div class="recruiting-list glass-panel" id="recruiting-board-container">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- VIEW SECTION: Settings (API configuration) -->
+      <section id="view-settings" class="view-section">
+        <div class="section-header">
+          <div>
+            <h1>AI Supervisor Settings</h1>
+            <p>Connect Victoria Vance to a live LLM (Gemini or OpenAI) to make meetings fully AI-driven!</p>
+          </div>
+        </div>
+
+        <div class="widget-panel glass-panel" style="max-width: 600px;">
+          <div class="form-checkbox">
+            <input type="checkbox" id="settings-use-ai" onchange="window.appEngine.toggleActualAI()">
+            <label for="settings-use-ai" style="font-weight: 600;">Enable Actual AI Mode (Requires API Key)</label>
+          </div>
+
+          <div class="form-group">
+            <label for="settings-provider">API Provider</label>
+            <select id="settings-provider" onchange="window.appEngine.updateProvider()">
+              <option value="gemini">Google Gemini Developer API (Recommended)</option>
+              <option value="openai">OpenAI API</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="settings-key">API Key</label>
+            <input type="password" id="settings-key" placeholder="Enter your API Key here...">
+          </div>
+
+          <button class="btn btn-primary" onclick="window.appEngine.saveSettings()">Save AI Configuration</button>
+          
+          <div style="margin-top: 24px; font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+            <p><strong>How to use Actual AI Mode:</strong></p>
+            <ol style="margin-left: 16px; margin-top: 8px;">
+              <li>Get a free API key from Google AI Studio (for Gemini) or platform.openai.com.</li>
+              <li>Input the key above, select the provider, check the enable box, and save.</li>
+              <li>During meetings, you will be able to type <em>anything</em> you want. The AI supervisor will react dynamically in-character and adjust your trust/morale stats based on what you write!</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MEETING ROOM OVERLAY -->
+  <div class="meeting-overlay hidden" id="meeting-overlay">
+    <!-- Populated dynamically by meetings.js -->
+  </div>
+
+  <!-- EMAIL MODAL -->
+  <div class="modal-overlay hidden" id="email-modal">
+    <div class="modal-box glass-panel">
+      <div class="modal-header">
+        <h2 id="email-modal-subject">Subject</h2>
+        <div class="email-meta">
+          <span class="email-sender" id="email-modal-sender">Sender</span>
+          <span id="email-modal-time">Time</span>
+        </div>
+      </div>
+      <div class="modal-body" id="email-modal-body" style="white-space: pre-line;">
+        Body content...
+      </div>
+      <div id="email-choices-container" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
+        <!-- Populated if email requires action -->
+      </div>
+      <button class="btn btn-outline btn-block" onclick="window.appEngine.closeEmailModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER / VICTORY OVERLAY -->
+  <div class="modal-overlay hidden" id="game-over-overlay">
+    <div class="modal-box glass-panel text-center" style="text-align: center;">
+      <div class="modal-header">
+        <h2 id="end-title" style="font-size: 32px; font-family: var(--font-display); font-weight: 800;">GAME OVER</h2>
+      </div>
+      <div class="modal-body" id="end-message" style="font-size: 15px; margin: 20px 0;">
+        Message goes here...
+      </div>
+      <button class="btn btn-primary btn-block" onclick="window.location.reload()">Try Again</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="meetings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
